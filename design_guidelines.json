@@ -1,0 +1,284 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "ARMAAN",
+      "tagline": "The only app that refuses to let you stay the same.",
+      "persona": "Calm Cockpit",
+      "tone": "Purposeful, slightly intimidating, premium, stoic wisdom.",
+      "audience": "Gen Z, Ambitious Drifters (16-24)"
+    },
+    "palette": {
+      "background": {
+        "primary": "#FAF8FF",
+        "secondary": "#F0F9FF",
+        "tertiary": "#FFF7F7",
+        "execute": "#0F0F1A",
+        "card": "rgba(255, 255, 255, 0.85)",
+        "overlay": "rgba(15, 15, 26, 0.6)"
+      },
+      "text": {
+        "primary": "#1F2937",
+        "secondary": "#6B7280",
+        "muted": "#9CA3AF",
+        "inverse": "#FFFFFF",
+        "accent": "#A78BFA"
+      },
+      "brand": {
+        "primary": "#A78BFA",
+        "primaryLight": "#C4B5FD",
+        "secondary": "#7DD3FC",
+        "accent": "#FCA5A5",
+        "gradientStart": "#A78BFA",
+        "gradientEnd": "#7DD3FC"
+      },
+      "status": {
+        "success": "#86EFAC",
+        "warning": "#FDE68A",
+        "error": "#F87171",
+        "info": "#7DD3FC"
+      },
+      "border": {
+        "card": "rgba(167, 139, 250, 0.15)",
+        "default": "rgba(0, 0, 0, 0.05)"
+      }
+    },
+    "typography": {
+      "fontFamilies": {
+        "heading": "PlusJakartaSans-Bold",
+        "body": "Inter-Regular",
+        "mono": "SpaceMono-Regular"
+      },
+      "styles": {
+        "h1": {
+          "fontFamily": "PlusJakartaSans-Bold",
+          "fontSize": 32,
+          "lineHeight": 40,
+          "color": "#1F2937"
+        },
+        "h2": {
+          "fontFamily": "PlusJakartaSans-Bold",
+          "fontSize": 24,
+          "lineHeight": 32,
+          "color": "#1F2937"
+        },
+        "h3": {
+          "fontFamily": "PlusJakartaSans-Bold",
+          "fontSize": 20,
+          "lineHeight": 28,
+          "color": "#1F2937"
+        },
+        "bodyLarge": {
+          "fontFamily": "Inter-Regular",
+          "fontSize": 18,
+          "lineHeight": 28,
+          "color": "#4B5563"
+        },
+        "body": {
+          "fontFamily": "Inter-Regular",
+          "fontSize": 16,
+          "lineHeight": 24,
+          "color": "#6B7280"
+        },
+        "caption": {
+          "fontFamily": "Inter-Regular",
+          "fontSize": 14,
+          "lineHeight": 20,
+          "color": "#9CA3AF"
+        },
+        "monoLarge": {
+          "fontFamily": "SpaceMono-Regular",
+          "fontSize": 32,
+          "lineHeight": 32,
+          "color": "#1F2937"
+        },
+        "mono": {
+          "fontFamily": "SpaceMono-Regular",
+          "fontSize": 14,
+          "lineHeight": 20,
+          "color": "#6B7280"
+        }
+      }
+    },
+    "spacing": {
+      "xs": 4,
+      "s": 8,
+      "m": 16,
+      "l": 24,
+      "xl": 32,
+      "xxl": 48,
+      "xxxl": 64
+    },
+    "borderRadius": {
+      "s": 8,
+      "m": 12,
+      "l": 20,
+      "pill": 9999
+    },
+    "shadows": {
+      "card": {
+        "shadowColor": "#A78BFA",
+        "shadowOffset": {
+          "width": 0,
+          "height": 4
+    "animation": {
+      "bezier": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "duration": {
+        "fast": 200,
+        "normal": 300,
+        "slow": 500
+      }
+    },
+        },
+        "shadowOpacity": 0.1,
+        "shadowRadius": 12,
+        "elevation": 4
+      },
+      "glow": {
+        "shadowColor": "#A78BFA",
+        "shadowOffset": {
+          "width": 0,
+          "height": 0
+        },
+        "shadowOpacity": 0.4,
+        "shadowRadius": 20,
+        "elevation": 8
+      }
+    }
+  },
+  "component_guidelines": {
+    "Button": {
+      "styles": {
+        "primary": {
+          "type": "LinearGradient",
+          "colors": ["#A78BFA", "#7DD3FC"],
+          "borderRadius": 50,
+          "paddingVertical": 16,
+          "alignItems": "center",
+          "justifyContent": "center",
+          "width": "100%",
+          "shadowColor": "#A78BFA",
+          "shadowOpacity": 0.3,
+          "shadowRadius": 10
+        },
+        "ghost": {
+          "backgroundColor": "transparent",
+          "paddingVertical": 12,
+          "alignItems": "center",
+          "justifyContent": "center",
+          "width": "100%",
+          "borderBottomWidth": 1,
+          "borderBottomColor": "#A78BFA",
+          "borderStyle": "dotted"
+        }
+      },
+      "textStyles": {
+        "primary": {
+          "color": "#FFFFFF",
+          "fontFamily": "PlusJakartaSans-Bold",
+          "fontSize": 16,
+          "letterSpacing": 0.5
+        },
+        "ghost": {
+          "color": "#A78BFA",
+          "fontFamily": "Inter-Regular",
+          "fontSize": 14
+        }
+      }
+    },
+    "Card": {
+      "container": {
+        "backgroundColor": "rgba(255, 255, 255, 0.85)",
+        "borderRadius": 20,
+        "borderWidth": 1,
+        "borderColor": "rgba(167, 139, 250, 0.15)",
+        "padding": 20,
+        "shadowColor": "#A78BFA",
+        "shadowOffset": { "width": 0, "height": 4 },
+        "shadowOpacity": 0.1,
+        "shadowRadius": 12,
+        "elevation": 4
+      }
+    },
+    "Input": {
+      "container": {
+        "backgroundColor": "#FFFFFF",
+        "borderRadius": 12,
+    "12. AGENCY SCORE RING: Use 'react-native-svg' or 'react-native-reanimated' (Animated.View with borderRadius) to create the circular progress. Color must interpolate based on score (Red -> Yellow -> Green). Number inside must use Space Mono.",
+        "borderWidth": 1,
+        "borderColor": "rgba(0,0,0,0.05)",
+        "paddingHorizontal": 16,
+        "paddingVertical": 14,
+        "fontFamily": "Inter-Regular",
+        "fontSize": 16,
+        "color": "#1F2937"
+      },
+      "focus": {
+        "borderColor": "#A78BFA",
+        "backgroundColor": "#FAF8FF"
+      }
+    },
+    "BottomNav": {
+      "container": {
+        "backgroundColor": "rgba(255, 255, 255, 0.9)",
+        "borderTopWidth": 0,
+        "elevation": 0,
+        "height": 70,
+        "position": "absolute",
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "activeTintColor": "#A78BFA",
+      "inactiveTintColor": "#9CA3AF"
+    }
+  },
+  "assets": {
+    "fonts": [
+      "PlusJakartaSans-Bold.ttf",
+      "Inter-Regular.ttf",
+      "SpaceMono-Regular.ttf"
+    ],
+    "images": [
+      {
+        "category": "wellness_gate",
+        "url": "https://images.unsplash.com/photo-1763994301231-1385d7d691e1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MjJ8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwYWJzdHJhY3QlMjBicmVhdGhpbmclMjBjYWxtJTIwc29mdCUyMHBhc3RlbHxlbnwwfHx8fDE3NzM1NDM3NDZ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Soft clouds against a pale blue textured background for breathing exercises."
+      },
+      {
+        "category": "journal_bg",
+        "url": "https://images.unsplash.com/photo-1764513168354-eb789aad16c2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzR8MHwxfHNlYXJjaHw0fHxhYnN0cmFjdCUyMG1vb2QlMjBjb2xvciUyMHNvZnQlMjBncmFkaWVudHxlbnwwfHx8fDE3NzM1NDM3NDZ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract soft pink organic shapes for mood tracking."
+      },
+      {
+        "category": "story_grid_1",
+        "url": "https://images.unsplash.com/photo-1721739495545-3c4ce13a347a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHw0fHxtaW5pbWFsaXN0JTIwbGlmZXN0eWxlJTIwZ29hbCUyMGFjaGlldmVtZW50JTIwYWVzdGhldGljfGVufDB8fHx8MTc3MzU0Mzc0N3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Minimalist room with plants for visual story grid."
+      },
+      {
+        "category": "story_grid_2",
+        "url": "https://images.unsplash.com/photo-1635687608972-fd1098c3a60b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHwyfHxtaW5pbWFsaXN0JTIwbGlmZXN0eWxlJTIwZ29hbCUyMGFjaGlldmVtZW50JTIwYWVzdGhldGljfGVufDB8fHx8MTc3MzU0Mzc0N3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Table with potted plant for visual story grid."
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "1. FRAMEWORK: Use React Native with Expo. STRICTLY NO HTML/CSS tags (div, span, className). Use View, Text, StyleSheet.",
+    "2. THEME SETUP: Implement the 'Pastel Minimal' theme. Backgrounds must be #FAF8FF. Use LinearGradient for the primary background (160deg, #FAF8FF 0%, #F0F9FF 50%, #FFF7F7 100%).",
+    "3. FONTS: Load 'PlusJakartaSans-Bold', 'Inter-Regular', and 'SpaceMono-Regular' using expo-font in the root layout (_layout.tsx or App.js).",
+    "4. NAVIGATION: Use expo-router. Configure Tabs with 'tabBarShowLabel: false' (Icons only).",
+    "5. EXECUTE MODE: This screen MUST be full dark mode (#0F0F1A). Override the global theme for this specific route.",
+    "6. ANIMATION: Use react-native-reanimated for the Breathing Circle and Page Transitions (FadeIn, SlideInRight).",
+    "7. GRADIENTS: Install and use 'expo-linear-gradient' for the Primary Button and Page Backgrounds.",
+    "8. ICONS: Use 'lucide-react-native' for icons. Stroke width should be 2px (medium-bold) to match the 'Calm Cockpit' aesthetic.",
+    "9. DATA-TESTID: Add 'testID' prop to all interactive elements (Pressable, TextInput) for testing.",
+    "10. SAFE AREA: Always wrap screen content in SafeAreaView (from react-native-safe-area-context) to avoid notch overlap.",
+    "11. FILE EXTENSION: Although the project has TS config, the user requested JS guidelines. If you write .js files, remove type annotations. If you write .tsx, add them. Prefer following the existing project structure."
+  ],
+  "universal_guidelines": {
+    "contrast": "Ensure text contrast meets WCAG AA. For pastel backgrounds, use dark grey text (#1F2937), never pure black.",
+    "touch_targets": "Minimum touch target size 44x44px.",
+    "feedback": "Use Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light) on all button presses.",
+    "form_layout": "Labels above inputs. Left align everything in forms.",
+    "empty_states": "Never leave a screen empty. Use an icon + motivating text ('No missions yet. Design your prototype.')."
+  }
+}
