@@ -168,4 +168,6 @@ export const api = {
 
   // Profile
   getProfile: () => request<any>('/api/profile'),
+
+  getAdminAnalysis: () => request<any>('/api/admin/analysis'),
 };

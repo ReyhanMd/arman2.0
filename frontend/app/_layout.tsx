@@ -40,6 +40,7 @@ export default function RootLayout() {
         <Stack.Screen name="ignition" options={{ headerShown: false, gestureEnabled: false }} />
         <Stack.Screen name="debrief" options={{ headerShown: false, presentation: 'modal' }} />
         <Stack.Screen name="profile" options={{ headerShown: false }} />
+        <Stack.Screen name="admin" options={{ headerShown: false }} />
       </Stack>
     </AppProvider>
   );

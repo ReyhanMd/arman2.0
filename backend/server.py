@@ -649,6 +649,127 @@ async def record_wellness_session(body: WellnessSessionCreate, user_id: str = De
     await db.wellness_sessions.insert_one(session)
     return {"success": True}
 
+# ─── Admin Analysis Endpoint ─────────────────────────────────────────────────
+
+@api_router.get("/admin/analysis")
+async def get_admin_analysis(user_id: str = Depends(get_user_id)):
+    user = await ensure_user_exists(user_id)
+    goals = await db.goals.find({"user_id": user_id}, {"_id": 0}).sort("created_at", -1).to_list(20)
+
+    for goal in goals:
+        tasks = await db.tasks.find({"goal_id": goal["goal_id"]}, {"_id": 0}).sort("order", 1).to_list(20)
+        anomalies = await db.anomalies.find({"goal_id": goal["goal_id"]}, {"_id": 0}).to_list(10)
+        goal["tasks"] = tasks
+        goal["anomalies"] = anomalies
+
+    journals = await db.journal_entries.find({"user_id": user_id}, {"_id": 0}).sort("created_at", -1).to_list(10)
+    debriefs = await db.debriefs.find({"user_id": user_id}, {"_id": 0}).sort("created_at", -1).to_list(20)
+    wellness_sessions = await db.wellness_sessions.find({"user_id": user_id}, {"_id": 0}).to_list(100)
+    score = min(100, max(0, user.get("agency_score", 50)))
+
+    # Build context summary for Claude
+    completed_tasks = sum(1 for g in goals for t in g.get("tasks", []) if t.get("status") == "completed")
+    skipped_tasks = sum(1 for g in goals for t in g.get("tasks", []) if t.get("status") == "skipped")
+    pending_tasks = sum(1 for g in goals for t in g.get("tasks", []) if t.get("status") == "pending")
+    total_tasks = completed_tasks + skipped_tasks + pending_tasks
+
+    mood_tags_all: List[str] = []
+    for j in journals:
+        mood_tags_all.extend(j.get("mood_tags") or [])
+
+    journal_summaries = [j.get("ai_summary", "") for j in journals if j.get("ai_summary")]
+    all_anomalies = [a for g in goals for a in g.get("anomalies", [])]
+
+    context_str = f"""
+User profile:
+- Agency Score: {score}/100
+- Belief system: {user.get('belief_system') or 'Not set'}
+- Goals created: {len(goals)} (active: {sum(1 for g in goals if g.get('status') == 'active')})
+- Task completion: {completed_tasks} done, {skipped_tasks} skipped, {pending_tasks} pending out of {total_tasks} total
+- Completion rate: {round(completed_tasks / total_tasks * 100) if total_tasks else 0}%
+- Journal entries: {len(journals)}
+- Mood tags (recent): {', '.join(mood_tags_all[:20]) if mood_tags_all else 'none'}
+- Wellness sessions: {len(wellness_sessions)}
+
+Goals and stated blockers:
+{chr(10).join(f"- Goal: {g['title']} | Status: {g['status']} | Progress: {g.get('progress_percent', 0)}% | Anomalies: {'; '.join(a['threat'] for a in g.get('anomalies', []))}" for g in goals[:5])}
+
+Recent journal themes:
+{chr(10).join(f"- {s[:100]}" for s in journal_summaries[:5])}
+
+Recent debrief notes:
+{chr(10).join(f"- Completed: {d.get('completed_text','')[:60]} | Difficulty: {d.get('difficulty_text','')[:60]}" for d in debriefs[:5])}
+"""
+
+    try:
+        chat = LlmChat(
+            api_key=EMERGENT_LLM_KEY,
+            session_id=f"admin_{uuid.uuid4().hex}",
+            system_message="You are ARMAAN's behavioral intelligence engine. Analyze user data with brutal honesty and precision. Identify real patterns, not generic advice. Be specific to what this person's data actually shows."
+        ).with_model("anthropic", "claude-sonnet-4-5-20250929")
+
+        msg = UserMessage(text=f"""Analyze this user's behavioral data and generate an admin intelligence report.
+
+{context_str}
+
+Return valid JSON only, no markdown:
+{{
+  "behavioral_summary": "<2-3 sentences: honest assessment of who this user is behaviorally based on the data>",
+  "completion_pattern": "<what the task completion data reveals about their follow-through>",
+  "anomaly_analysis": [
+    {{"pattern": "<specific behavioral anomaly observed>", "evidence": "<what data supports this>", "intervention": "<concrete thing to try>"}},
+    {{"pattern": "<specific behavioral anomaly observed>", "evidence": "<what data supports this>", "intervention": "<concrete thing to try>"}},
+    {{"pattern": "<specific behavioral anomaly observed>", "evidence": "<what data supports this>", "intervention": "<concrete thing to try>"}}
+  ],
+  "whats_working": "<what the data shows IS working for this person>",
+  "blind_spot": "<the one thing this person is not seeing about their own behavior>",
+  "next_action": "<the single most important thing this person should do right now>"
+}}""")
+
+        response = await chat.send_message(msg)
+        text = response.strip()
+        if "```" in text:
+            parts = text.split("```")
+            for part in parts:
+                part = part.strip()
+                if part.startswith("json"): part = part[4:].strip()
+                if part.startswith("{"): text = part; break
+        ai_insights = json.loads(text.strip())
+    except Exception as e:
+        logger.error(f"Admin analysis error: {e}")
+        ai_insights = {
+            "behavioral_summary": "Not enough data yet to generate a full behavioral profile. Keep completing tasks and journaling — the patterns will emerge.",
+            "completion_pattern": f"You have completed {completed_tasks} of {total_tasks} tasks so far.",
+            "anomaly_analysis": [
+                {"pattern": "Insufficient data", "evidence": "Need at least 5 completed tasks for pattern detection", "intervention": "Complete your next 3 tasks to unlock behavioral insights"},
+            ],
+            "whats_working": "You showed up. That matters.",
+            "blind_spot": "Complete more tasks before patterns can be identified.",
+            "next_action": "Focus on completing the next pending task rather than planning."
+        }
+
+    return {
+        "user": user,
+        "goals": goals,
+        "journals": journals,
+        "stats": {
+            "agency_score": score,
+            "total_goals": len(goals),
+            "active_goals": sum(1 for g in goals if g.get("status") == "active"),
+            "completed_tasks": completed_tasks,
+            "skipped_tasks": skipped_tasks,
+            "pending_tasks": pending_tasks,
+            "total_tasks": total_tasks,
+            "completion_rate": round(completed_tasks / total_tasks * 100) if total_tasks else 0,
+            "journal_count": len(journals),
+            "wellness_sessions": len(wellness_sessions),
+            "mood_tags": mood_tags_all[:20],
+        },
+        "ai_insights": ai_insights,
+        "all_anomalies": all_anomalies,
+    }
+
+
 # ─── Profile Endpoint ─────────────────────────────────────────────────────────
 
 @api_router.get("/profile")

@@ -6,7 +6,7 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { ChevronLeft, CheckCircle, Circle } from 'lucide-react-native';
+import { ChevronLeft, CheckCircle, Circle, Brain } from 'lucide-react-native';
 import { api } from '../src/utils/api';
 import { useAppContext } from '../src/context/AppContext';
 import { agencyScoreColor, COLORS, FONTS, SPACING, RADIUS, SHADOW, GRADIENTS } from '../src/utils/theme';
@@ -77,6 +77,22 @@ export default function Profile() {
           </LinearGradient>
 
           {/* Goals */}
+          {/* Admin Button */}
+          <TouchableOpacity
+            testID="go-to-admin-btn"
+            style={styles.adminBtn}
+            onPress={() => router.push('/admin')}
+          >
+            <LinearGradient colors={['#1F1F2E', '#2D2D42']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={styles.adminBtnInner}>
+              <Brain size={18} color={COLORS.coral} />
+              <View style={styles.adminBtnText}>
+                <Text style={styles.adminBtnTitle}>Admin Intelligence</Text>
+                <Text style={styles.adminBtnSub}>Goals · Tasks · Journal · Anomaly Analysis</Text>
+              </View>
+              <Text style={styles.adminArrow}>→</Text>
+            </LinearGradient>
+          </TouchableOpacity>
+
           <Text style={styles.sectionTitle}>All Goals</Text>
           {(profile?.goals || []).length === 0 && (
             <Text style={styles.emptyText}>No goals yet. Set your first one.</Text>
@@ -188,4 +204,10 @@ const styles = StyleSheet.create({
   taskDone: { textDecorationLine: 'line-through', color: COLORS.textMuted },
   anomalyHeader: { fontFamily: FONTS.mono, fontSize: 11, color: COLORS.textMuted, marginTop: SPACING.s, marginBottom: SPACING.s, letterSpacing: 0.5 },
   anomalyItem: { fontFamily: FONTS.body, fontSize: 12, color: COLORS.textMuted, marginBottom: 2 },
+  adminBtn: { marginBottom: SPACING.l, borderRadius: RADIUS.l, overflow: 'hidden' },
+  adminBtnInner: { flexDirection: 'row', alignItems: 'center', padding: SPACING.m, gap: SPACING.m, borderRadius: RADIUS.l },
+  adminBtnText: { flex: 1 },
+  adminBtnTitle: { fontFamily: FONTS.heading, fontSize: 15, color: '#fff' },
+  adminBtnSub: { fontFamily: FONTS.body, fontSize: 11, color: 'rgba(255,255,255,0.5)', marginTop: 2 },
+  adminArrow: { fontFamily: FONTS.mono, fontSize: 16, color: COLORS.coral },
 });
